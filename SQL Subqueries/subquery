@@ -107,3 +107,28 @@ WHERE salary > ANY (
     FROM groupby
     WHERE department = 'Backend'
 );
+
+-- Department-wise salary report
+SELECT department , AVG(salary) as avg_salary , COUNT(*) total_employees , sum(salary)
+from groupby
+group by department
+having AVG(salary) > 30000
+
+
+select * from employe
+
+
+select employe.name , employe.salary , 
+groupby.name
+from groupby
+inner join employe
+on employe.id = groupby.id
+
+-- Average salary use
+select name , department , salary
+from groupby
+where salary > (
+select avg(salary) as avg_salary
+from groupby
+WHERE department = groupby.department
+)
