@@ -132,3 +132,29 @@ select avg(salary) as avg_salary
 from groupby
 WHERE department = groupby.department
 )
+
+-- total salary , name ,total employe , avg salary
+select department , count(department) , sum(salary) as total_salary , avg(salary)
+from groupby
+GROUP BY department
+HAVING total_salary > 70000
+
+-- highest salary department
+select name , department , salary
+from groupby as g
+WHERE salary = (
+SELECT MAX(salary)
+from groupby
+)
+
+-- second highest salary
+SELECT name , department , salary
+from groupby
+where salary = (
+SELECT MAX(salary)
+from groupby
+    WHERE salary < (
+    SELECT MAX(salary)
+    from groupby
+)
+)
