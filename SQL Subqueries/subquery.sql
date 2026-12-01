@@ -158,3 +158,9 @@ from groupby
     from groupby
 )
 )
+
+-- minimuam salary 
+SELECT department , count(name) as Total_employess , min(salary) as min_salary
+from groupby
+GROUP BY department
+having(min_salary) > 30000
