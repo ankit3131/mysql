@@ -164,3 +164,15 @@ SELECT department , count(name) as Total_employess , min(salary) as min_salary
 from groupby
 GROUP BY department
 having(min_salary) > 30000
+
+-- higest salary
+SELECT name , department , salary
+from groupby
+where department = (
+select department
+from groupby
+where salary = (
+select max(salary)
+from groupby
+)
+)
