@@ -176,3 +176,12 @@ select max(salary)
 from groupby
 )
 )
+
+-- avergae salary
+select department , avg(salary) as avg_salary , count(name)
+from groupby
+GROUP BY department
+having(avg_salary) > (
+select avg(salary)
+from groupby
+)
