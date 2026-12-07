@@ -1,0 +1,14 @@
+ --union and union all
+
+-- union is two table same name but remove all duplicate value
+-- union all keep dupliacte value
+
+-- union
+ select name from groupby
+ union 
+ select name from employe
+
+ -- union all
+ select name from groupby
+ union all
+ select name from employe
