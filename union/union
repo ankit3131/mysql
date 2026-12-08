@@ -12,3 +12,34 @@
  select name from groupby
  union all
  select name from employe
+
+
+INSERT INTO employe(name , department , salary , city)
+VALUES 
+("ankit kumar" , "IT" , 25000 , "Noorpur")
+
+-- duplicate remove
+select name , department from groupby
+union all
+select name , department from employe
+
+-- asc union order
+ select name , department from groupby
+ union
+ select name , department from employe
+ order by name asc
+ 
+ -- department IT field
+ select name  , department from groupby
+ where department = "IT"
+ union all
+ select name , department from employe
+ where department = "IT"
+ 
+ 
+ -- HR exclude
+ select name , department , salary from groupby
+where department != "HR"
+union all
+select name , department , salary from employe
+where department != "HR"
