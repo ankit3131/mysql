@@ -43,3 +43,12 @@ where department != "HR"
 union all
 select name , department , salary from employe
 where department != "HR"
+
+-- both condition use 
+select name , department , salary from groupby
+where department = "IT"
+OR department = "Backend"
+union
+select name , department , salary from employe
+where department = "IT"
+OR department = "Backend"
