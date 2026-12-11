@@ -52,3 +52,43 @@ union
 select name , department , salary from employe
 where department = "IT"
 OR department = "Backend"
+
+
+
+-- (union all) and (not in)
+select name , department , salary 
+from groupby
+where department not in("IT", "HR")
+union all
+select name , department , salary
+from employe
+where department not in ("IT" , "HR")
+
+-- salary gretor then 
+select name , department , salary
+from groupby 
+where salary > 35000
+union
+select name , department , salary
+from employe
+where salary > 35000
+
+-- both table below salary
+select name , department , salary
+from groupby
+where salary > 30000
+union
+select name , department , salary
+from employe
+where salary > 30000
+ORDER BY salary DESC
+
+-- where 30000 between 45000
+select name , department , salary
+from groupby
+where salary between 30000 and 45000
+union 
+select name , department , salary
+from employe
+where salary between 30000 and 45000
+ORDER BY name asc
