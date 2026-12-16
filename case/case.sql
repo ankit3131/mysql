@@ -29,3 +29,27 @@ when salary >= 50000 then "Mediuam"
 else "Low"
 end as salary_category
 from groupby
+
+
+-- based salary
+select name , salary ,
+case 
+when salary >= 59000 then "Senior" 
+when salary >= 50000 then  "Mid-Level" 
+when salary >= 44000 then "Juinor" 
+else "Trainee"
+end as employe_level
+from groupby
+order by employe_level asc
+
+select * from groupby
+
+-- department 
+select name , department,
+case
+when department = "IT" then "Technical Team"
+when department = "Backend" then "Backend"
+when department = "FULLBackend" then "FULLBackend"
+else "Other Department"
+end as team_category
+from groupby;
