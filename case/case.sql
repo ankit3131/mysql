@@ -53,3 +53,25 @@ when department = "FULLBackend" then "FULLBackend"
 else "Other Department"
 end as team_category
 from groupby;
+-- between salary
+select name , salary ,
+case
+when salary >= 55000 then "high salary"
+when salary between 35000 and 50000 then "Average Salary"
+else "low salary"
+end as salary_status
+from groupby
+
+select * from groupby
+-- high salary
+
+select name , salary,
+case
+when salary >= 59400 then "High"
+when salary >= 50000 then "Medium"
+when salary >= 44000 then "Low"
+else "Very Low"
+End as salary_catgeory 
+from groupby
+order by salary_catgeory desc
+
