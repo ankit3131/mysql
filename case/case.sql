@@ -75,3 +75,21 @@ End as salary_catgeory
 from groupby
 order by salary_catgeory desc
 
+-- case + group by
+select department,
+case
+WHEN salary >= 45000 then 'High'
+WHEN salary >= 35000 then 'Medium'
+else "Low"
+END as 'salary_category',
+count(*) as total_employees	
+from groupby
+GROUP BY 
+department,
+case
+WHEN salary >= 45000 then 'High'
+WHEN salary >= 35000 then 'Medium'
+else "Low"
+END;
+
+
