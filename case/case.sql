@@ -75,6 +75,15 @@ End as salary_catgeory
 from groupby
 order by salary_catgeory desc
 
+SELECT name , salary,
+CASE
+WHEN salary>=45000 then 'Senior'
+WHEN salary>=35000 then 'Mid-Level'
+WHEN salary>=30000 then 'Junior'
+else 'Fresher'
+END as employee_category
+from groupby
+
 -- case + group by
 select department,
 case
@@ -91,5 +100,21 @@ WHEN salary >= 45000 then 'High'
 WHEN salary >= 35000 then 'Medium'
 else "Low"
 END;
+
+
+--  case and sum
+select department ,
+case 
+when salary >= 40000 then "High salary"
+else "Normal salary"
+end as 'Salary_catgery' ,
+SUM(salary) as total_salary
+from groupby
+group by department,
+case
+when salary >= 40000 then 'High salary'
+else 'Normal salary'
+END;
+
 
 
