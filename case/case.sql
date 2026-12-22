@@ -117,4 +117,42 @@ else 'Normal salary'
 END;
 
 
+-- case + max
+select department , 
+case 
+when salary >= 40000 then 'High salary'
+else 'Normal Salary'
+END AS 'salary_catgery' , 
+max(salary) as maximum_salary
+from groupby
+GROUP BY department ,
+case 
+when salary >= 40000 then 'High salary'
+else 'Normal Salary'
+end;
 
+-- case + min
+select department ,
+case 
+when salary >= 40000 then 'High Salary'
+else 'Normal Salary'
+end as 'salary_category' ,
+min(salary) as minimum_salary 
+from groupby
+GROUP BY department ,
+case 
+when salary >= 40000 then 'High Salary'
+else 'Normal Salary'
+end;
+
+-- case + having
+select department ,
+case 
+when salary >= 40000 then 'High Salary'
+else 'Normal Salary'
+END AS salary_category , 
+count(*) as total_employees
+from groupby
+where salary >= 40000
+GROUP BY department 
+HAVING count(*) >= 1
