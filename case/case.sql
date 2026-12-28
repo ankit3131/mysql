@@ -53,6 +53,7 @@ when department = "FULLBackend" then "FULLBackend"
 else "Other Department"
 end as team_category
 from groupby;
+
 -- between salary
 select name , salary ,
 case
