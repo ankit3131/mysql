@@ -1,0 +1,28 @@
+-- primary key is unique value
+-- foreign key is two tables check value
+-- not null is basically prevent not null
+-- unique duplicate value remove
+-- default Provide a default value
+-- Validate value a against a condition
+
+create table employes (
+id int(20) primary key,
+name varchar(20) not null,
+emailId varchar(40) unique,
+salary decimal(10,2) check(salary>0),
+status varchar(20) default 'active'
+)  
+
+insert into employes (id , name , emailId , salary , status)
+values
+(4, 'ankit', 'kuwar@gmail.com' , 20000 , 'active'),
+(5, 'ankit', 'yas@gmail.com' , 20000 , 'active')
+
+-- multipale update question
+update employes
+set name = case
+when id = 3 then 'rani'
+when id = 4 then 'kuwar'
+when id = 5 then 'yash'
+end
+where id in (3,4,5)
