@@ -1,0 +1,9 @@
+index:- Index is faster without any scaning row and table!
+
+CREATE INDEX idx_email
+ON employes(emailId);
+
+EXPLAIN
+SELECT *
+FROM employes
+WHERE emailId= 'ankit@gmail.com';
