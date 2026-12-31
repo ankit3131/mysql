@@ -7,3 +7,25 @@ EXPLAIN
 SELECT *
 FROM employes
 WHERE emailId= 'ankit@gmail.com';
+
+
+---- normal index use start
+CREATE INDEX idx_salary
+on employe(department , salary)
+
+select * from groupby
+where department = 'IT'
+AND salary > 40000
+----- end
+
+
+------ index unique query start
+create unique index idx_query
+on employes(emailId)
+
+insert into employes(id , name , emailId , salary , status)
+values 
+(6 , 'ankit rana' , 'ankit@gmail.com' , 25000 , 'active')
+------ end
+
+show index from employes
