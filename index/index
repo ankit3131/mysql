@@ -28,4 +28,24 @@ values
 (6 , 'ankit rana' , 'ankit@gmail.com' , 25000 , 'active')
 ------ end
 
+
+-- explain index uds
+explain select * from employes
+where emailId = "ani@gmail.com"
+
+create INDEX idx_department
+on groupby(department)
+
+create INDEX idx_frequency
+on groupby(department , city)
+
+-- index optimzie use
+create index idx_query
+on groupby(city , department , salary)
+
+select * from groupby
+
+-- show index use
+show index from groupby
+
 show index from employes
