@@ -28,7 +28,6 @@ values
 (6 , 'ankit rana' , 'ankit@gmail.com' , 25000 , 'active')
 ------ end
 
-
 -- explain index uds
 explain select * from employes
 where emailId = "ani@gmail.com"
@@ -39,13 +38,28 @@ on groupby(department)
 create INDEX idx_frequency
 on groupby(department , city)
 
--- index optimzie use
-create index idx_query
-on groupby(city , department , salary)
+-- create group by use index
+create index idx_dept_salary_city 
+on groupby(department , salary , city)
 
 select * from groupby
 
--- show index use
-show index from groupby
+-- create remove
 
-show index from employes
+drop index idx_drop
+on groupby
+
+-- composite index
+create index idx_dep_sal
+on groupby(department , salary)
+
+-- explain index table
+explain select *
+from groupby
+where department = 'IT'
+and salary > 40000 
+
+-- drop index
+drop index idx_department 
+on groupby
+
